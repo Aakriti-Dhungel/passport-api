@@ -9,3 +9,6 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:api');
 
 Route::post('/register', [UserAuthController::class, 'register']);
+Route::get('/login', [UserAuthController::class, 'login']);
+
+Route::post('/logout', [UserAuthController::class, 'logout'])->middleware('auth:api');
